@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Club Vote - Ranked Choice</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Book Club Vote</h1>
+            <p class="subtitle">Drag to rank your book preferences</p>
+        </header>
+
+        {{if .Message}}
+        <div class="message {{if eq .Message "Thank you! Your vote has been recorded."}}success{{else}}info{{end}}">
+            {{.Message}}
+        </div>
+        {{end}}
+
+        <main>
+            <form id="voteForm" method="POST" action="/">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        value="{{.Name}}" 
+                        placeholder="Enter your name" 
+                        required 
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="instructions">
+                    <p><strong>How to rank:</strong> Drag books to reorder them. Your top choice should be first.</p>
+                </div>
+
+                <div id="bookList" class="book-list">
+                    {{range $index, $book := .Books}}
+                    <div class="book-item" draggable="true" data-book="{{$book}}">
+                        <div class="rank-badge">{{add $index 1}}</div>
+                        <div class="book-content">
+                            <div class="book-title">{{$book}}</div>
+                            <div class="drag-handle">⋮⋮</div>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+
+                <input type="hidden" id="rankings" name="rankings" value="">
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Submit Vote</button>
+                    <a href="/results" class="btn btn-secondary">View Results</a>
+                </div>
+            </form>
+        </main>
+
+        <footer>
+            <p>Ranked choice voting uses instant-runoff to find the most preferred book</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

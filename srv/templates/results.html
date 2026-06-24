@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Club Results - Ranked Choice</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Book Club Results</h1>
+            <p class="subtitle">Instant-Runoff Voting Tabulation</p>
+        </header>
+
+        <main>
+            {{if eq .TotalVotes 0}}
+            <div class="message info">
+                <p>No votes have been cast yet. Be the first to vote!</p>
+            </div>
+            {{else}}
+            <div class="results-summary">
+                <div class="stat-card">
+                    <div class="stat-value">{{.TotalVotes}}</div>
+                    <div class="stat-label">Total Votes</div>
+                </div>
+                {{if .Winner}}
+                <div class="stat-card winner-card">
+                    <div class="stat-label">Winner</div>
+                    <div class="winner-name">{{.Winner}}</div>
+                </div>
+                {{end}}
+            </div>
+
+            {{if .Rounds}}
+            <div class="rounds-container">
+                <h2>Round-by-Round Results</h2>
+                {{range .Rounds}}
+                <div class="round">
+                    <div class="round-header">
+                        <h3>Round {{.Number}}</h3>
+                        {{if .Winner}}
+                        <span class="round-winner-badge">✓ Winner Found</span>
+                        {{else if .Eliminated}}
+                        <span class="eliminated-badge">Eliminated: {{.Eliminated}}</span>
+                        {{end}}
+                    </div>
+                    
+                    <div class="candidates">
+                        {{range .Candidates}}
+                        <div class="candidate {{if .Eliminated}}eliminated{{end}} {{if eq $.Winner .Name}}winner{{end}}">
+                            <div class="candidate-header">
+                                <span class="candidate-name">{{.Name}}</span>
+                                <span class="candidate-votes">{{.Votes}} vote{{if ne .Votes 1}}s{{end}}</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill {{if .Eliminated}}eliminated-fill{{else if eq $.Winner .Name}}winner-fill{{end}}" 
+                                     style="width: {{printf "%.1f" .Percentage}}%">
+                                </div>
+                            </div>
+                            <div class="candidate-percentage">{{printf "%.1f" .Percentage}}%</div>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+
+            {{if .Winner}}
+            <div class="final-winner">
+                <h2>🎉 The book club will read:</h2>
+                <p class="winner-book">{{.Winner}}</p>
+            </div>
+            {{end}}
+            {{end}}
+
+            <div class="button-group">
+                <a href="/" class="btn btn-primary">Back to Vote</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Results update in real-time as votes are cast</p>
+        </footer>
+    </div>
+</body>
+</html>
