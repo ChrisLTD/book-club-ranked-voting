@@ -26,14 +26,12 @@ type Server struct {
 
 // Book options for voting
 var bookOptions = []string{
-	"Project Hail Mary by Andy Weir",
-	"The Midnight Library by Matt Haig",
-	"Klara and the Sun by Kazuo Ishiguro",
-	"The Seven Husbands of Evelyn Hugo by Taylor Jenkins Reid",
-	"Piranesi by Susanna Clarke",
-	"Anxious People by Fredrik Backman",
-	"The Vanishing Half by Brit Bennett",
-	"Mexican Gothic by Silvia Moreno-Garcia",
+	"The Wind-Up Bird Chronicle by Haruki Murakami",
+	"A Portrait of the Artist as a Young Man by James Joyce",
+	"My Name Is Red by Orhan Pamuk",
+	"Dubliners by James Joyce",
+	"The Red and the Black by Stendhal",
+	"Ulysses by James Joyce",
 }
 
 type votePageData struct {
